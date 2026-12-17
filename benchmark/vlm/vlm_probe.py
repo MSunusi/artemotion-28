@@ -37,6 +37,7 @@ from PIL import Image
 import common
 
 LETTERS = "ABCDEFGH"
+RESPONSE_TOKEN = "<|START_RESPONSE|>"
 
 ST1_TEXT_PROMPT = (
     "Someone looked at a painting and wrote the following caption in {language} "
@@ -114,8 +115,18 @@ class Model:
             if not ids:
                 raise RuntimeError("letter {} is not a single token for this tokenizer".format(letter))
             self.letter_ids.append(sorted(ids))
+        # Some chat templates (Aya Vision) end the generation prompt before a control
+        # token that the model always emits first, so the answer letter comes one
+        # position later. If the tokenizer has that token, append it to the prompt.
+        self.response_prefix = RESPONSE_TOKEN if RESPONSE_TOKEN in self.tokenizer.get_vocab() else ""
 
     def chat(self, text, with_image):
+        prompt = self._chat(text, with_image)
+        if self.response_prefix and not prompt.rstrip().endswith(self.response_prefix):
+            prompt += self.response_prefix
+        return prompt
+
+    def _chat(self, text, with_image):
         if self.vision:
             content = ([{"type": "image"}] if with_image else []) + [{"type": "text", "text": text}]
             messages = [{"role": "user", "content": content}]

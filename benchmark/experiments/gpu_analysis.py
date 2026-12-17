@@ -3,7 +3,7 @@ GPU results (zero-shot VLMs, fine-tuned mSigLIP) on the development data.
 
 1. ST1: rebuild the official prediction files from the raw distributions (argmax),
    score them with the official scorer and save them for the bootstrap.
-   Aya Vision is excluded: its letter mass is ~0, so the prompt did not work for it.
+   Also the fine-tuned XLM-R + ViT baseline's row-level dev predictions.
 2. ST3: does persona prompting add anything to the language prior? Logistic
    regression on training (painting, language) shares with the language one-hot
    plus persona features:
@@ -29,7 +29,7 @@ import common
 import st2_models
 
 RAW = os.path.join(common.BENCHMARK, "vlm", "outputs")
-VLMS = {"Qwen2-5-VL-7B-Instruct": "Qwen2.5-VL-7B", "gemma-3-12b-it": "Gemma 3 12B"}
+VLMS = {"Qwen2-5-VL-7B-Instruct": "Qwen2.5-VL-7B", "gemma-3-12b-it": "Gemma 3 12B", "aya-vision-8b": "Aya Vision 8B"}
 P_COLS = ["p_" + e for e in common.EMOTIONS]
 POS_COLS = ["p_" + e for e in sorted(common.POSITIVE)]
 
@@ -62,6 +62,9 @@ def st1():
     folder = os.path.join(RAW, "msiglip")
     common.score("st1", {f: pd.read_csv(os.path.join(folder, f)) for f in ("predictions_text.csv", "predictions_multimodal.csv")},
                  "ST1 fine-tuned mSigLIP")
+    folder = os.path.join(RAW, "xlmr_vit_baseline_dev")
+    common.score("st1", {f: pd.read_csv(os.path.join(folder, f)) for f in ("predictions_text.csv", "predictions_multimodal.csv")},
+                 "ST1 fine-tuned XLM-R + ViT")
 
 
 def persona_table(slug):

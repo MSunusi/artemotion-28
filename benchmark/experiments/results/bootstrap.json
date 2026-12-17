@@ -70,11 +70,25 @@
     0.7793745062614603
    ]
   },
+  "ST2 ST2 multi-source + CLIP image + persona Aya Vision 8B": {
+   "estimate": 0.7172548450786139,
+   "ci": [
+    0.6361271410310614,
+    0.7825016901042753
+   ]
+  },
   "ST2 ST2 per-pair calibration": {
    "estimate": 0.7896888109432,
    "ci": [
     0.7178183401373399,
     0.8530528960351674
+   ]
+  },
+  "ST2 ST2 multi-source + persona Aya Vision 8B": {
+   "estimate": 0.72723329371218,
+   "ci": [
+    0.6511405087628865,
+    0.7920099744547908
    ]
   },
   "ST3 ST3 DINOv2-B, shared weights (contrast)": {
@@ -126,6 +140,13 @@
     0.4581038144510508
    ]
   },
+  "ST3 ST3 prior + persona Aya Vision 8B (by language) (contrast)": {
+   "estimate": 0.3522955434059444,
+   "ci": [
+    0.2851343207615537,
+    0.4214537903644504
+   ]
+  },
   "ST3 ST3 prior + persona Qwen2.5-VL-7B (contrast) (contrast)": {
    "estimate": 0.3812900788551078,
    "ci": [
@@ -161,11 +182,25 @@
     0.48827051446551006
    ]
   },
+  "ST3 ST3 prior + persona Aya Vision 8B (contrast) (contrast)": {
+   "estimate": 0.3624785399117959,
+   "ci": [
+    0.2964257745078943,
+    0.4267144319344143
+   ]
+  },
   "ST3 ST3 prior + persona Gemma 3 12B (by language) (contrast)": {
    "estimate": 0.35295838697129706,
    "ci": [
     0.2841052544649263,
     0.4185795025426747
+   ]
+  },
+  "ST3 ST3 prior + persona Aya Vision 8B (shared) (contrast)": {
+   "estimate": 0.3559718508900349,
+   "ci": [
+    0.28997503182813245,
+    0.42112255193378395
    ]
   },
   "ST3 ST3 prior + persona Qwen2.5-VL-7B (by language) (contrast)": {
@@ -192,6 +227,16 @@
     0.008882306807246372
    ],
    "p_one_sided": 0.5948,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST1 fusion gain: ST1 fine-tuned XLM-R + ViT",
+   "difference": -0.014172106995626654,
+   "ci": [
+    -0.027664977621030602,
+    -0.0006523961421829163
+   ],
+   "p_one_sided": 0.9806,
    "better": "higher"
   },
   {
@@ -242,6 +287,16 @@
     0.028083574398872737
    ],
    "p_one_sided": 0.0032,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST1 fusion gain: ST1 zero-shot Aya Vision 8B",
+   "difference": 0.01807939487302329,
+   "ci": [
+    0.004712805322591534,
+    0.030402240572905612
+   ],
+   "p_one_sided": 0.0018,
    "better": "higher"
   },
   {
@@ -382,6 +437,26 @@
     0.0073965640669386755
    ],
    "p_one_sided": 0.5822,
+   "better": "lower"
+  },
+  {
+   "comparison": "ST2 log loss: ST2 multi-source + persona Aya Vision 8B vs ST2 multi-source",
+   "difference": -0.0025039310391705705,
+   "ci": [
+    -0.00892687692748712,
+    0.0026372084101952235
+   ],
+   "p_one_sided": 0.1722,
+   "better": "lower"
+  },
+  {
+   "comparison": "ST2 log loss: ST2 multi-source + CLIP image + persona Aya Vision 8B vs ST2 multi-source + CLIP image",
+   "difference": 0.0027002988737296896,
+   "ci": [
+    -0.0050634021472100495,
+    0.010004097127551535
+   ],
+   "p_one_sided": 0.7216,
    "better": "lower"
   },
   {
@@ -555,6 +630,36 @@
    "better": "higher"
   },
   {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (shared) vs ST3 language prior",
+   "difference": -0.008421895679482316,
+   "ci": [
+    -0.037111482022486646,
+    0.020153587663652592
+   ],
+   "p_one_sided": 0.7166,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (by language) vs ST3 language prior",
+   "difference": -0.012098203163572852,
+   "ci": [
+    -0.04546244864870872,
+    0.021093536712423387
+   ],
+   "p_one_sided": 0.763,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (contrast) vs ST3 language prior",
+   "difference": -0.0019152066577213245,
+   "ci": [
+    -0.028027543116598698,
+    0.02337764203592379
+   ],
+   "p_one_sided": 0.553,
+   "better": "higher"
+  },
+  {
    "comparison": "ST3 contrast: ST3 prior + persona Qwen2.5-VL-7B (shared) vs ST3 CLIP ViT-B/32, language-specific",
    "difference": -0.06747589476051336,
    "ci": [
@@ -612,6 +717,36 @@
     -0.03681255585377686
    ],
    "p_one_sided": 0.9998,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (shared) vs ST3 CLIP ViT-B/32, language-specific",
+   "difference": -0.09254073819381031,
+   "ci": [
+    -0.14517611149592727,
+    -0.04064755911306477
+   ],
+   "p_one_sided": 0.9996,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (by language) vs ST3 CLIP ViT-B/32, language-specific",
+   "difference": -0.09621704567790085,
+   "ci": [
+    -0.1511499296187251,
+    -0.04287023943072084
+   ],
+   "p_one_sided": 0.9998,
+   "better": "higher"
+  },
+  {
+   "comparison": "ST3 contrast: ST3 prior + persona Aya Vision 8B (contrast) vs ST3 CLIP ViT-B/32, language-specific",
+   "difference": -0.08603404917204932,
+   "ci": [
+    -0.13668557376250767,
+    -0.03579062433883637
+   ],
+   "p_one_sided": 0.9996,
    "better": "higher"
   },
   {
@@ -692,6 +827,36 @@
     -0.016780550167334873
    ],
    "p_one_sided": 0.0036,
+   "better": "lower"
+  },
+  {
+   "comparison": "ST3 log loss: ST3 prior + persona Aya Vision 8B (shared) vs ST3 language prior",
+   "difference": -0.04723984764623612,
+   "ci": [
+    -0.0945541692330089,
+    -0.0025184297432531253
+   ],
+   "p_one_sided": 0.0188,
+   "better": "lower"
+  },
+  {
+   "comparison": "ST3 log loss: ST3 prior + persona Aya Vision 8B (by language) vs ST3 language prior",
+   "difference": -0.045294306925005134,
+   "ci": [
+    -0.09465253564168134,
+    0.0015340331862264823
+   ],
+   "p_one_sided": 0.029,
+   "better": "lower"
+  },
+  {
+   "comparison": "ST3 log loss: ST3 prior + persona Aya Vision 8B (contrast) vs ST3 language prior",
+   "difference": -0.045536889471445074,
+   "ci": [
+    -0.09233458526173109,
+    -0.0008366052471558796
+   ],
+   "p_one_sided": 0.0228,
    "better": "lower"
   }
  ]

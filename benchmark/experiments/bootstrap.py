@@ -224,7 +224,7 @@ def main():
              ("ST2 multi-source", "ST2 source/prior blend (official baseline)"),
              ("ST2 multi-source", "ST2 per-pair calibration"),
              ("ST2 multi-source + CLIP image", "ST2 multi-source")]
-    for vlm in ("Qwen2.5-VL-7B", "Gemma 3 12B"):
+    for vlm in ("Qwen2.5-VL-7B", "Gemma 3 12B", "Aya Vision 8B"):
         pairs += [("ST2 multi-source + persona " + vlm, "ST2 multi-source"),
                   ("ST2 multi-source + CLIP image + persona " + vlm, "ST2 multi-source + CLIP image")]
     for a, b in pairs:
@@ -255,7 +255,7 @@ def main():
                       ("ST3 style + genre metadata, language-specific", P),
                       (LC.format(clip), "ST3 style + genre metadata, language-specific"),
                       ("ST3 nearest training paintings (CLIP)", P)]
-    persona = ["ST3 prior + persona {} ({})".format(vlm, v) for vlm in ("Qwen2.5-VL-7B", "Gemma 3 12B")
+    persona = ["ST3 prior + persona {} ({})".format(vlm, v) for vlm in ("Qwen2.5-VL-7B", "Gemma 3 12B", "Aya Vision 8B")
                for v in ("shared", "by language", "contrast")]
     contrast_pairs += [(s, P) for s in persona] + [(s, LC.format(clip)) for s in persona]
     for a, b in contrast_pairs:

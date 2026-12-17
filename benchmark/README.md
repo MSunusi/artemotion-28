@@ -17,7 +17,7 @@ Everything here uses the public training/development annotations in
 | `dev_reference/` | Development gold in the scorers' input format. It can be rebuilt from the public annotations; it is included so that scoring works out of the box. |
 | `experiments/` | All baselines and analyses in the paper, scored through `scorers/`. |
 | `experiments/results/` | Development scores (`st*_dev.jsonl`), every system's predictions (`predictions/`) and the analysis outputs (`*.md`, `*.json`). |
-| `vlm/` | GPU code for the zero-shot vision-language models, persona prompting and fine-tuned multilingual SigLIP, with their raw outputs in `vlm/outputs/`. |
+| `vlm/` | GPU code for the zero-shot vision-language models, persona prompting and fine-tuned multilingual SigLIP, with their raw outputs in `vlm/outputs/`. `vlm/outputs/xlmr_vit_baseline_dev/` holds the row-level development predictions of the fine-tuned XLM-R + ViT baseline in `../baselines/st1`. |
 
 ## Reproducing the paper
 
@@ -53,7 +53,7 @@ cd vlm
 python3 vlm_probe.py --model Qwen/Qwen2.5-VL-7B-Instruct --job st1_text
 python3 vlm_probe.py --model Qwen/Qwen2.5-VL-7B-Instruct --job st1_image
 python3 vlm_probe.py --model Qwen/Qwen2.5-VL-7B-Instruct --job persona
-#  same for google/gemma-3-12b-it; st1_text only for CohereLabs/aya-expanse-8b
+#  same for google/gemma-3-12b-it and CohereLabs/aya-vision-8b; st1_text only for CohereLabs/aya-expanse-8b
 python3 finetune_msiglip.py --mode text
 python3 finetune_msiglip.py --mode multimodal
 ```

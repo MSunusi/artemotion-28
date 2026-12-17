@@ -13,3 +13,6 @@
 {"system": "ST3 prior + persona Gemma 3 12B (shared)", "contrast": 0.342934, "log_loss": 0.814535, "paintings_scored": 82, "languages_scored": 17}
 {"system": "ST3 prior + persona Gemma 3 12B (by language)", "contrast": 0.352958, "log_loss": 0.814495, "paintings_scored": 82, "languages_scored": 17}
 {"system": "ST3 prior + persona Gemma 3 12B (contrast)", "contrast": 0.370567, "log_loss": 0.803969, "paintings_scored": 82, "languages_scored": 17}
+{"system": "ST3 prior + persona Aya Vision 8B (shared)", "contrast": 0.355972, "log_loss": 0.820518, "paintings_scored": 82, "languages_scored": 17}
+{"system": "ST3 prior + persona Aya Vision 8B (by language)", "contrast": 0.352296, "log_loss": 0.822463, "paintings_scored": 82, "languages_scored": 17}
+{"system": "ST3 prior + persona Aya Vision 8B (contrast)", "contrast": 0.362479, "log_loss": 0.822221, "paintings_scored": 82, "languages_scored": 17}

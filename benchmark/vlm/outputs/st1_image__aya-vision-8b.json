@@ -1,0 +1,13 @@
+{
+ "model": "CohereLabs/aya-vision-8b",
+ "job": "st1_image",
+ "orders": 2,
+ "max_side": 448,
+ "dtype": "bf16",
+ "rows": 16114,
+ "nan_retries": 0,
+ "seconds": 44836,
+ "gpu": "NVIDIA GB10",
+ "torch": "2.14.1+cu130",
+ "transformers": "4.57.6"
+}

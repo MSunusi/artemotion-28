@@ -6,3 +6,5 @@
 {"system": "ST2 multi-source + CLIP image + persona Qwen2.5-VL-7B", "log_loss": 0.715503, "jsd": 0.053206, "pearson": 0.733707, "languages_scored": 21}
 {"system": "ST2 multi-source + persona Gemma 3 12B", "log_loss": 0.724537, "jsd": 0.05783, "pearson": 0.712937, "languages_scored": 21}
 {"system": "ST2 multi-source + CLIP image + persona Gemma 3 12B", "log_loss": 0.714604, "jsd": 0.05314, "pearson": 0.729257, "languages_scored": 21}
+{"system": "ST2 multi-source + persona Aya Vision 8B", "log_loss": 0.727233, "jsd": 0.058752, "pearson": 0.710589, "languages_scored": 21}
+{"system": "ST2 multi-source + CLIP image + persona Aya Vision 8B", "log_loss": 0.717255, "jsd": 0.053848, "pearson": 0.726955, "languages_scored": 21}
